@@ -1,0 +1,26 @@
+{
+  "quiz_id": "example-listen-roji-6-v1",
+  "objective": "example_sentences_listening",
+  "level": 1,
+  "variant": 1,
+  "sentence": "極く狭い路地の奥にひっそりとある店で、少しでも気を抜くと見落としてしまう。",
+  "chunk": {
+    "id": 6,
+    "text": "ある"
+  },
+  "slides": [
+    {
+      "type": "audio_listen",
+      "instruction": "請聆聽例句。",
+      "audio": "https://raw.githubusercontent.com/larryleungtsz/flashcard-app/main/audio/m7-aru.mp3",
+      "self_check": true,
+      "l1": "1. 有時間。\n2. 有問題。\n3. 有一點焦邊。",
+      "gloss": "1. 有時間。\n2. 有問題。\n3. 有一點焦邊。"
+    }
+  ],
+  "feedback": {
+    "on_tick": "pass",
+    "on_cross": "retry"
+  },
+  "example_l1": "1. 有時間。\n2. 有問題。\n3. 有一點焦邊。"
+}

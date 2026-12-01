@@ -196,6 +196,18 @@ const NEW_WHOLE_LISTEN = [
   'data/quizzes/whole-listen-kyou-no-6jihan-v1.json',
 ];
 
+const NEW_EXAMPLE_LISTEN = [
+  'data/quizzes/example-listen-koshitsu-yoyaku-1-v1.json',
+  'data/quizzes/example-listen-gochumon-kakunin-1-v1.json',
+  'data/quizzes/example-listen-tsukete-itadaku-8-v1.json',
+  'data/quizzes/example-listen-roji-6-v1.json',
+  'data/quizzes/example-listen-koshitsu-yoyaku-19-v1.json',
+];
+
+function isNewExampleListenQuizPath(file) {
+  return NEW_EXAMPLE_LISTEN.indexOf(file) !== -1;
+}
+
 function correctedPassageSentence(sentence) {
   if (typeof sentence !== 'string' || sentence.indexOf(KONNA_QUOTE_OLD) === -1) return sentence;
   return sentence.split(KONNA_QUOTE_OLD).join(KONNA_QUOTE_NEW);
@@ -1435,6 +1447,10 @@ test('existing live Q2 files stay byte-identical to main parent 77f4aefe', funct
       assertAllowedSoundingChange(file, status, soundingAtParent);
       return;
     }
+    if (isNewExampleListenQuizPath(file)) {
+      assert.strictEqual(status, 'A', line);
+      return;
+    }
     assert.ok(/^data\/quizzes\/meaning-object-.*\.json$/.test(file), 'unexpected quiz file change: ' + line);
     assert.ok(!forbiddenMeaning.has(file), file);
     if (meaningAtQ3Base.has(file)) assert.strictEqual(status, 'M', line);
@@ -1655,6 +1671,10 @@ test('official Q3 files are 2-step and 278 hangs cover live Keep except two Soft
       assertAllowedSoundingChange(file, status, soundingAtQ3Base);
       return;
     }
+    if (isNewExampleListenQuizPath(file)) {
+      assert.strictEqual(status, 'A', line);
+      return;
+    }
     assert.ok(/^data\/quizzes\/meaning-object-.*\.json$/.test(file), 'unexpected quiz file change: ' + line);
     assert.ok(forbidden.indexOf(path.basename(file, '.json')) === -1, file);
     if (atBase.has(file)) assert.strictEqual(status, 'M', line);
@@ -1668,7 +1688,7 @@ test('official Q3 files are 2-step and 278 hangs cover live Keep except two Soft
   });
 
   const expectedCounts = {
-    example_sentences_listening: 154,
+    example_sentences_listening: 159,
     loci_description_tap: 280,
     meaning_object_select_and_tap: 278,
     pronunciation_sounding_select: 277,
@@ -1699,7 +1719,7 @@ test('official Q3 files are 2-step and 278 hangs cover live Keep except two Soft
     counts[row.objective] = (counts[row.objective] || 0) + 1;
   });
   assert.deepStrictEqual(counts, expectedCounts);
-  assert.strictEqual(manifest.quizzes.length, 3888);
+  assert.strictEqual(manifest.quizzes.length, 3893);
   assert.deepStrictEqual(surfaceSince(base), ['data/groups.json', 'group.html', 'js/quiz-runner.js']);
 
   const q3 = manifest.quizzes.filter((row) => row.objective === 'meaning_object_select_and_tap');
@@ -2020,6 +2040,10 @@ test('official Q4 and Q7 are new-design audio_shadow with 278 hangs and the shar
       assertAllowedSoundingChange(file, status, soundingAtStart);
       return;
     }
+    if (isNewExampleListenQuizPath(file)) {
+      assert.strictEqual(status, 'A', line);
+      return;
+    }
     assert.ok(isShadowQuizPath(file), 'unexpected quiz file change: ' + line);
     assert.ok(FORBIDDEN_SHADOW_IDS.indexOf(path.basename(file, '.json')) === -1, file);
     changed.set(file, status);
@@ -2049,7 +2073,7 @@ test('official Q4 and Q7 are new-design audio_shadow with 278 hangs and the shar
   manifestDiff.split('\n').forEach((line) => {
     if (line.indexOf('+      "quiz_id": ') !== 0) return;
     const quizId = line.slice(line.indexOf('"quiz_id": ') + 11).replace(/",$/, '').replace(/^"/, '');
-    assert.ok(/^shadow-025-/.test(quizId) || /^shadow-05-/.test(quizId) || /^story-/.test(quizId) || /^sounding-/.test(quizId) || /^whole-listen-/.test(quizId), line);
+    assert.ok(/^shadow-025-/.test(quizId) || /^shadow-05-/.test(quizId) || /^story-/.test(quizId) || /^sounding-/.test(quizId) || /^whole-listen-/.test(quizId) || isNewExampleListenQuizPath('data/quizzes/' + quizId + '.json'), line);
   });
   assert.strictEqual(manifest.generated_at, '2026-11-11T23:38:07+08:00');
   assert.strictEqual(
@@ -2085,7 +2109,7 @@ test('official Q4 and Q7 are new-design audio_shadow with 278 hangs and the shar
   assert.strictEqual(rows('gloss_to_palace_tap').length, 280);
   assert.strictEqual(rows('meaning_object_select_and_tap').length, 278);
   assert.strictEqual(rows('story_select_image').length, 278);
-  assert.strictEqual(manifest.quizzes.length, 3888);
+  assert.strictEqual(manifest.quizzes.length, 3893);
 
   const specs = [
     { files: q4Files, objective: 'word_shadowing_025', rate: 0.25, instruction: '請聽 0.25× 詞塊示範，然後開始錄音跟讀。', hangs: q4 },
@@ -2237,7 +2261,7 @@ test('official Q5 story_select_image is 275 files and 278 hangs with three share
   assert.strictEqual(q5.length, 278);
   const ids = new Set(q5.map((row) => row.quiz_id));
   assert.strictEqual(ids.size, 275);
-  assert.strictEqual(manifest.quizzes.length, 3888);
+  assert.strictEqual(manifest.quizzes.length, 3893);
   assert.strictEqual(manifest.generated_at, '2026-11-11T23:38:07+08:00');
 
   function rows(objective) {
@@ -2463,13 +2487,14 @@ test('official Q6 ship is 291 new-design files and 108 appended hangs', function
   assert.strictEqual(baseManifest.quizzes.length, 3771);
   assert.strictEqual(manifest.generated_at, baseManifest.generated_at);
   assert.strictEqual(manifest.generated_at, '2026-11-11T23:38:07+08:00');
-  assert.strictEqual(manifest.quizzes.length, 3888);
+  assert.strictEqual(manifest.quizzes.length, 3893);
   assert.deepStrictEqual(manifest.quizzes.slice(0, 3771).map(restoreKonnaHang), baseManifest.quizzes);
   assert.strictEqual(manifest.quizzes[3770].quiz_id, 'story-aru-8-v1');
   const added = manifest.quizzes.slice(3771);
-  assert.strictEqual(added.length, 117);
+  assert.strictEqual(added.length, 122);
   const soundingAdded = added.slice(0, 108);
-  const wholeListenAdded = added.slice(108);
+  const wholeListenAdded = added.slice(108, 117);
+  const exampleListenAdded = added.slice(117);
   const skipSlots = new Set();
   groups.groups.forEach((group) => {
     (group.chunks || []).forEach((chunk) => {
@@ -2504,6 +2529,24 @@ test('official Q6 ship is 291 new-design files and 108 appended hangs', function
     assert.strictEqual(row.file, 'data/quizzes/' + row.quiz_id + '.json', row.quiz_id);
     const group = groups.groups.find((item) => item.sentence === row.sentence);
     assert.ok(group, row.quiz_id);
+  });
+  assert.deepStrictEqual(exampleListenAdded.map((row) => row.quiz_id), [
+    'example-listen-koshitsu-yoyaku-1-v1',
+    'example-listen-gochumon-kakunin-1-v1',
+    'example-listen-tsukete-itadaku-8-v1',
+    'example-listen-roji-6-v1',
+    'example-listen-koshitsu-yoyaku-19-v1',
+  ]);
+  exampleListenAdded.forEach((row) => {
+    assert.strictEqual(row.objective, 'example_sentences_listening', row.quiz_id);
+    assert.strictEqual(row.level, 1, row.quiz_id);
+    assert.strictEqual(row.kind, 'chunk', row.quiz_id);
+    assert.strictEqual(row.file, 'data/quizzes/' + row.quiz_id + '.json', row.quiz_id);
+    const group = groups.groups.find((item) => item.sentence === row.sentence);
+    assert.ok(group, row.quiz_id);
+    const chunk = group.chunks.find((item) => item.id === row.chunk_id);
+    assert.ok(chunk, row.quiz_id);
+    assert.notStrictEqual(chunk.skip, true, row.quiz_id);
   });
   const unhung = [
     'sounding-ioshio-ganen-1-v1',

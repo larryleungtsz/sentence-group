@@ -39778,6 +39778,51 @@
       "level": null,
       "kind": "passage",
       "sentence": "A: 今日の6時半から2人で   ，まだ席って空いてますか？\nB: 「18時半から」    「2名様ですね」「少々お待ちください」"
+    },
+    {
+      "quiz_id": "example-listen-koshitsu-yoyaku-1-v1",
+      "file": "data/quizzes/example-listen-koshitsu-yoyaku-1-v1.json",
+      "objective": "example_sentences_listening",
+      "level": 1,
+      "kind": "chunk",
+      "sentence": "えっと、個室って、まだ空いてますかね？個室は、もう空かないですねー。わかりました。じゃあ、テーブル席でお願いします。はい、お席ご案内可能ですよ。2時間半飲み放題付きプランでお願いします。かしこまりました。",
+      "chunk_id": 1
+    },
+    {
+      "quiz_id": "example-listen-gochumon-kakunin-1-v1",
+      "file": "data/quizzes/example-listen-gochumon-kakunin-1-v1.json",
+      "objective": "example_sentences_listening",
+      "level": 1,
+      "kind": "chunk",
+      "sentence": "ご注文確認させていただきます。お間違いないでしょうか",
+      "chunk_id": 1
+    },
+    {
+      "quiz_id": "example-listen-tsukete-itadaku-8-v1",
+      "file": "data/quizzes/example-listen-tsukete-itadaku-8-v1.json",
+      "objective": "example_sentences_listening",
+      "level": 1,
+      "kind": "chunk",
+      "sentence": "つけていただくと、卵っぽいお味になるので、おすすめしてるので、ぜひお試しください。いえーい！めっちゃおいしそう。食べましょう。",
+      "chunk_id": 8
+    },
+    {
+      "quiz_id": "example-listen-roji-6-v1",
+      "file": "data/quizzes/example-listen-roji-6-v1.json",
+      "objective": "example_sentences_listening",
+      "level": 1,
+      "kind": "chunk",
+      "sentence": "極く狭い路地の奥にひっそりとある店で、少しでも気を抜くと見落としてしまう。",
+      "chunk_id": 6
+    },
+    {
+      "quiz_id": "example-listen-koshitsu-yoyaku-19-v1",
+      "file": "data/quizzes/example-listen-koshitsu-yoyaku-19-v1.json",
+      "objective": "example_sentences_listening",
+      "level": 1,
+      "kind": "chunk",
+      "sentence": "えっと、個室って、まだ空いてますかね？個室は、もう空かないですねー。わかりました。じゃあ、テーブル席でお願いします。はい、お席ご案内可能ですよ。2時間半飲み放題付きプランでお願いします。かしこまりました。",
+      "chunk_id": 19
     }
   ]
 }
