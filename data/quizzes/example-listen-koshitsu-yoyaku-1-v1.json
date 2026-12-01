@@ -1,0 +1,27 @@
+{
+  "quiz_id": "example-listen-koshitsu-yoyaku-1-v1",
+  "objective": "example_sentences_listening",
+  "level": 1,
+  "variant": 1,
+  "sentence": "えっと、個室って、まだ空いてますかね？個室は、もう空かないですねー。わかりました。じゃあ、テーブル席でお願いします。はい、お席ご案内可能ですよ。2時間半飲み放題付きプランでお願いします。かしこまりました。",
+  "chunk": {
+    "id": 1,
+    "text": "えっと"
+  },
+  "slides": [
+    {
+      "type": "audio_listen",
+      "instruction": "請聆聽例句。",
+      "audio": "https://raw.githubusercontent.com/larryleungtsz/flashcard-app/main/audio/chunk-example-etto.mp3",
+      "self_check": true,
+      "l1": "1. 呃，請稍等一陣。\n2. 呃，請問預訂幾位？\n3. 呃，我而家睇下今日仲有冇位。",
+      "gloss": "1. 呃，請稍等一陣。\n2. 呃，請問預訂幾位？\n3. 呃，我而家睇下今日仲有冇位。"
+    }
+  ],
+  "feedback": {
+    "on_tick": "pass",
+    "on_cross": "retry"
+  },
+  "example_l1": "1. 呃，請稍等一陣。\n2. 呃，請問預訂幾位？\n3. 呃，我而家睇下今日仲有冇位。",
+  "example_sentences": "1. えっと、少々お待ちください。\n2. えっと、何名様ご予定ですか。\n3. えっと、今日の空き状況を確認しますね。"
+}
