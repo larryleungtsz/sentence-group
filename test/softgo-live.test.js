@@ -208,6 +208,23 @@ function isNewExampleListenQuizPath(file) {
   return NEW_EXAMPLE_LISTEN.indexOf(file) !== -1;
 }
 
+const NEW_WRITING_ROJI = [
+  'data/quizzes/writing-roji-1-v2.json',
+  'data/quizzes/writing-roji-2-v2.json',
+  'data/quizzes/writing-roji-3-v2.json',
+  'data/quizzes/writing-roji-4-v2.json',
+  'data/quizzes/writing-roji-5-v2.json',
+  'data/quizzes/writing-roji-6-v2.json',
+  'data/quizzes/writing-roji-7-v2.json',
+  'data/quizzes/writing-roji-8-v2.json',
+  'data/quizzes/writing-roji-9-v2.json',
+  'data/quizzes/writing-roji-10-v2.json',
+];
+
+function isNewWritingRojiQuizPath(file) {
+  return NEW_WRITING_ROJI.indexOf(file) !== -1;
+}
+
 function correctedPassageSentence(sentence) {
   if (typeof sentence !== 'string' || sentence.indexOf(KONNA_QUOTE_OLD) === -1) return sentence;
   return sentence.split(KONNA_QUOTE_OLD).join(KONNA_QUOTE_NEW);
@@ -1451,6 +1468,10 @@ test('existing live Q2 files stay byte-identical to main parent 77f4aefe', funct
       assert.strictEqual(status, 'A', line);
       return;
     }
+    if (isNewWritingRojiQuizPath(file)) {
+      assert.strictEqual(status, 'A', line);
+      return;
+    }
     assert.ok(/^data\/quizzes\/meaning-object-.*\.json$/.test(file), 'unexpected quiz file change: ' + line);
     assert.ok(!forbiddenMeaning.has(file), file);
     if (meaningAtQ3Base.has(file)) assert.strictEqual(status, 'M', line);
@@ -1675,6 +1696,10 @@ test('official Q3 files are 2-step and 278 hangs cover live Keep except two Soft
       assert.strictEqual(status, 'A', line);
       return;
     }
+    if (isNewWritingRojiQuizPath(file)) {
+      assert.strictEqual(status, 'A', line);
+      return;
+    }
     assert.ok(/^data\/quizzes\/meaning-object-.*\.json$/.test(file), 'unexpected quiz file change: ' + line);
     assert.ok(forbidden.indexOf(path.basename(file, '.json')) === -1, file);
     if (atBase.has(file)) assert.strictEqual(status, 'M', line);
@@ -1695,7 +1720,7 @@ test('official Q3 files are 2-step and 278 hangs cover live Keep except two Soft
     story_select_image: 278,
     tone_shadowing_05: 278,
     word_shadowing_025: 278,
-    writing_shadowing: 155,
+    writing_shadowing: 165,
     youglish_listen: 152,
     gloss_to_palace_tap: 280,
     target_to_mnemonic_image: 156,
@@ -1719,7 +1744,7 @@ test('official Q3 files are 2-step and 278 hangs cover live Keep except two Soft
     counts[row.objective] = (counts[row.objective] || 0) + 1;
   });
   assert.deepStrictEqual(counts, expectedCounts);
-  assert.strictEqual(manifest.quizzes.length, 3893);
+  assert.strictEqual(manifest.quizzes.length, 3903);
   assert.deepStrictEqual(surfaceSince(base), ['data/groups.json', 'group.html', 'js/quiz-runner.js']);
 
   const q3 = manifest.quizzes.filter((row) => row.objective === 'meaning_object_select_and_tap');
@@ -2044,6 +2069,10 @@ test('official Q4 and Q7 are new-design audio_shadow with 278 hangs and the shar
       assert.strictEqual(status, 'A', line);
       return;
     }
+    if (isNewWritingRojiQuizPath(file)) {
+      assert.strictEqual(status, 'A', line);
+      return;
+    }
     assert.ok(isShadowQuizPath(file), 'unexpected quiz file change: ' + line);
     assert.ok(FORBIDDEN_SHADOW_IDS.indexOf(path.basename(file, '.json')) === -1, file);
     changed.set(file, status);
@@ -2073,7 +2102,7 @@ test('official Q4 and Q7 are new-design audio_shadow with 278 hangs and the shar
   manifestDiff.split('\n').forEach((line) => {
     if (line.indexOf('+      "quiz_id": ') !== 0) return;
     const quizId = line.slice(line.indexOf('"quiz_id": ') + 11).replace(/",$/, '').replace(/^"/, '');
-    assert.ok(/^shadow-025-/.test(quizId) || /^shadow-05-/.test(quizId) || /^story-/.test(quizId) || /^sounding-/.test(quizId) || /^whole-listen-/.test(quizId) || isNewExampleListenQuizPath('data/quizzes/' + quizId + '.json'), line);
+    assert.ok(/^shadow-025-/.test(quizId) || /^shadow-05-/.test(quizId) || /^story-/.test(quizId) || /^sounding-/.test(quizId) || /^whole-listen-/.test(quizId) || isNewExampleListenQuizPath('data/quizzes/' + quizId + '.json') || isNewWritingRojiQuizPath('data/quizzes/' + quizId + '.json'), line);
   });
   assert.strictEqual(manifest.generated_at, '2026-11-11T23:38:07+08:00');
   assert.strictEqual(
@@ -2109,7 +2138,7 @@ test('official Q4 and Q7 are new-design audio_shadow with 278 hangs and the shar
   assert.strictEqual(rows('gloss_to_palace_tap').length, 280);
   assert.strictEqual(rows('meaning_object_select_and_tap').length, 278);
   assert.strictEqual(rows('story_select_image').length, 278);
-  assert.strictEqual(manifest.quizzes.length, 3893);
+  assert.strictEqual(manifest.quizzes.length, 3903);
 
   const specs = [
     { files: q4Files, objective: 'word_shadowing_025', rate: 0.25, instruction: '請聽 0.25× 詞塊示範，然後開始錄音跟讀。', hangs: q4 },
@@ -2261,7 +2290,7 @@ test('official Q5 story_select_image is 275 files and 278 hangs with three share
   assert.strictEqual(q5.length, 278);
   const ids = new Set(q5.map((row) => row.quiz_id));
   assert.strictEqual(ids.size, 275);
-  assert.strictEqual(manifest.quizzes.length, 3893);
+  assert.strictEqual(manifest.quizzes.length, 3903);
   assert.strictEqual(manifest.generated_at, '2026-11-11T23:38:07+08:00');
 
   function rows(objective) {
@@ -2272,7 +2301,7 @@ test('official Q5 story_select_image is 275 files and 278 hangs with three share
   assert.strictEqual(rows('meaning_object_select_and_tap').length, 278);
   assert.strictEqual(rows('word_shadowing_025').length, 278);
   assert.strictEqual(rows('tone_shadowing_05').length, 278);
-  assert.strictEqual(rows('writing_shadowing').length, 155);
+  assert.strictEqual(rows('writing_shadowing').length, 165);
 
   const crypto = require('crypto');
   const groupsHash = crypto.createHash('sha256').update(fs.readFileSync(path.join(root, 'data/groups.json'))).digest('hex');
@@ -2487,14 +2516,15 @@ test('official Q6 ship is 291 new-design files and 108 appended hangs', function
   assert.strictEqual(baseManifest.quizzes.length, 3771);
   assert.strictEqual(manifest.generated_at, baseManifest.generated_at);
   assert.strictEqual(manifest.generated_at, '2026-11-11T23:38:07+08:00');
-  assert.strictEqual(manifest.quizzes.length, 3893);
+  assert.strictEqual(manifest.quizzes.length, 3903);
   assert.deepStrictEqual(manifest.quizzes.slice(0, 3771).map(restoreKonnaHang), baseManifest.quizzes);
   assert.strictEqual(manifest.quizzes[3770].quiz_id, 'story-aru-8-v1');
   const added = manifest.quizzes.slice(3771);
-  assert.strictEqual(added.length, 122);
+  assert.strictEqual(added.length, 132);
   const soundingAdded = added.slice(0, 108);
   const wholeListenAdded = added.slice(108, 117);
-  const exampleListenAdded = added.slice(117);
+  const exampleListenAdded = added.slice(117, 122);
+  const writingRojiAdded = added.slice(122);
   const skipSlots = new Set();
   groups.groups.forEach((group) => {
     (group.chunks || []).forEach((chunk) => {
@@ -2548,6 +2578,17 @@ test('official Q6 ship is 291 new-design files and 108 appended hangs', function
     assert.ok(chunk, row.quiz_id);
     assert.notStrictEqual(chunk.skip, true, row.quiz_id);
   });
+  assert.deepStrictEqual(writingRojiAdded.map((row) => row.quiz_id), NEW_WRITING_ROJI.map((file) => path.basename(file, '.json')));
+  const rojiSentence = groupBySlug('roji').sentence;
+  writingRojiAdded.forEach((row, index) => {
+    assert.strictEqual(row.objective, 'writing_shadowing', row.quiz_id);
+    assert.strictEqual(row.level, 1, row.quiz_id);
+    assert.strictEqual(row.kind, 'chunk', row.quiz_id);
+    assert.strictEqual(row.chunk_id, index + 1, row.quiz_id);
+    assert.strictEqual(row.file, 'data/quizzes/' + row.quiz_id + '.json', row.quiz_id);
+    assert.strictEqual(row.sentence, rojiSentence, row.quiz_id);
+    assert.ok(isNewWritingRojiQuizPath(row.file), row.quiz_id);
+  });
   const unhung = [
     'sounding-ioshio-ganen-1-v1',
     'sounding-ioshio-ganen-2-v1',
@@ -2600,6 +2641,76 @@ test('official Q6 ship is 291 new-design files and 108 appended hangs', function
   assert.ok(runner.indexOf(remembered) !== -1);
   assert.ok(runner.indexOf("quiz.objective === 'whole_sentence_listening'") !== -1);
   assert.ok(runner.indexOf("el('button', 'btn btn-primary', '繼續')") !== -1);
+});
+
+test('roji Q13 writing_shadowing is 10 appended system-check quizzes', function () {
+  const baseSha = 'd13c15750f7d57c18e6099564e5885f8660e298c';
+  const sentence = '極く狭い路地の奥にひっそりとある店で、少しでも気を抜くと見落としてしまう。';
+  const chunks = ['極く', '狭い', '路地の', '奥に', 'ひっそりと', 'ある', '店で', '少しでも', '気を抜くと', '見落としてしまう'];
+  const baseManifest = JSON.parse(execFileSync('git', ['show', baseSha + ':data/manifest.json'], {
+    cwd: root,
+    encoding: 'utf8',
+    maxBuffer: 8 * 1024 * 1024,
+  }));
+  assert.strictEqual(baseManifest.quizzes.length, 3893);
+  assert.strictEqual(baseManifest.generated_at, '2026-11-11T23:38:07+08:00');
+  assert.strictEqual(manifest.generated_at, baseManifest.generated_at);
+  assert.deepStrictEqual(manifest.quizzes.slice(0, 3893), baseManifest.quizzes);
+  assert.strictEqual(manifest.quizzes.length, 3903);
+  const added = manifest.quizzes.slice(3893);
+  assert.strictEqual(added.length, 10);
+  const roji = groupBySlug('roji');
+  assert.strictEqual(roji.sentence, sentence);
+  assert.strictEqual(roji.chunks.length, 10);
+  chunks.forEach((text, index) => {
+    const n = index + 1;
+    const quizId = 'writing-roji-' + n + '-v2';
+    const rel = 'data/quizzes/' + quizId + '.json';
+    assert.deepStrictEqual(added[index], {
+      quiz_id: quizId,
+      file: rel,
+      objective: 'writing_shadowing',
+      level: 1,
+      kind: 'chunk',
+      sentence: sentence,
+      chunk_id: n,
+    });
+    assert.strictEqual(roji.chunks[index].id, n);
+    assert.strictEqual(roji.chunks[index].text, text);
+    const expected = '{\n'
+      + '  "quiz_id": "' + quizId + '",\n'
+      + '  "objective": "writing_shadowing",\n'
+      + '  "level": 1,\n'
+      + '  "variant": 1,\n'
+      + '  "sentence": "' + sentence + '",\n'
+      + '  "chunk": {"id": ' + n + ', "text": "' + text + '"},\n'
+      + '  "slides": [{"type": "writing", "instruction": "請輸入。", "target": "' + text + '", "self_check": false}]\n'
+      + '}\n';
+    const raw = fs.readFileSync(path.join(root, rel), 'utf8');
+    assert.strictEqual(raw, expected, quizId);
+    const quiz = JSON.parse(raw);
+    assert.ok(!Object.prototype.hasOwnProperty.call(quiz, 'feedback'), quizId);
+    assert.strictEqual(quiz.slides[0].self_check, false, quizId);
+    assert.strictEqual(quiz.slides[0].instruction, '請輸入。', quizId);
+  });
+  assert.strictEqual(
+    manifest.quizzes.filter((row) => row.objective === 'writing_shadowing').length,
+    165
+  );
+  assert.strictEqual(
+    baseManifest.quizzes.filter((row) => row.objective === 'writing_shadowing').length,
+    155
+  );
+  ['js/quiz-runner.js', 'js/sync-config.js', 'data/schedule.json', 'data/groups.json'].forEach((file) => {
+    const before = execFileSync('git', ['show', baseSha + ':' + file], { cwd: root });
+    const after = fs.readFileSync(path.join(root, file));
+    assert.ok(before.equals(after), file);
+  });
+  const quizDiff = execFileSync('git', ['diff', '--name-status', baseSha, '--', 'data/quizzes'], {
+    cwd: root,
+    encoding: 'utf8',
+  }).trim().split('\n').filter(Boolean).sort();
+  assert.deepStrictEqual(quizDiff, NEW_WRITING_ROJI.map((file) => 'A\t' + file).sort());
 });
 
 if (failed.length) {

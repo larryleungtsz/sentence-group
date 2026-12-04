@@ -1,0 +1,9 @@
+{
+  "quiz_id": "writing-roji-8-v2",
+  "objective": "writing_shadowing",
+  "level": 1,
+  "variant": 1,
+  "sentence": "極く狭い路地の奥にひっそりとある店で、少しでも気を抜くと見落としてしまう。",
+  "chunk": {"id": 8, "text": "少しでも"},
+  "slides": [{"type": "writing", "instruction": "請輸入。", "target": "少しでも", "self_check": false}]
+}
