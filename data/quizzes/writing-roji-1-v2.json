@@ -1,0 +1,9 @@
+{
+  "quiz_id": "writing-roji-1-v2",
+  "objective": "writing_shadowing",
+  "level": 1,
+  "variant": 1,
+  "sentence": "極く狭い路地の奥にひっそりとある店で、少しでも気を抜くと見落としてしまう。",
+  "chunk": {"id": 1, "text": "極く"},
+  "slides": [{"type": "writing", "instruction": "請輸入。", "target": "極く", "self_check": false}]
+}
